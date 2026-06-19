@@ -6,7 +6,7 @@ A command-line interface written in Python used to extract and evaluate decision
 
 _pepgraph_ is designed to analyze a dataset of enhancement proposals of OSS projects. It scrapes GitHub revisions, mailing lists and discussion fora used to maintain Python Enhancement Proposals (PEPs) and Pandas Enhancement Proposals (PDEPs) and stores the results into a database for easy access.
 
-This program was designed as part of the CSE3000 Research Project course at the Faculty of Electrical Engineering, Mathematics and Computer Science at Delft University of Technology.
+This program was designed as part of the CSE3000 Research Project course (2026) at the Faculty of Electrical Engineering, Mathematics and Computer Science at Delft University of Technology.
 
 ### Usage
 
