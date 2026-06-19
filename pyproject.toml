@@ -1,0 +1,79 @@
+[project]
+name = "pepgraph"
+version = "0.1.0"
+description = "A tool for analyzing and visualizing enhancement proposal evolution."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "cachetools>=7.1.4",
+    "matplotlib>=3.10.9",
+    "networkx>=3.6.1",
+    "plantuml>=0.3.0",
+    "pydantic>=2.13.4",
+    "scipy>=1.17.1",
+    "typer>=0.26.1",
+]
+
+[project.scripts]
+pepgraph = "pepgraph.cli:main"
+
+[tool.setuptools.packages.find]
+exclude = ["data"]
+
+[tool.uv]
+package = true
+
+[tool.ruff.lint]
+select = [
+    # pycodestyle
+    "E",
+    # Pyflakes
+    "F",
+    # pyupgrade
+    "UP",
+    # flake8-bugbear
+    "B",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+]
+
+[tool.mypy]
+strict = false
+check_untyped_defs = true
+plugins = []
+exclude = "^(docs/|tests/)"
+
+[tool.coverage.report]
+exclude_also = [
+    # Don't complain about missing debug-only code:
+    "def __repr__",
+
+    # Don't complain if tests don't hit defensive assertion code:
+    "raise AssertionError",
+    "raise NotImplementedError",
+
+    # Don't complain if non-runnable code isn't run:
+    "if __name__ == .__main__.:",
+
+    # Don't complain about abstract methods, they aren't run:
+    "@(abc\\.)?abstractmethod",
+
+    # Don't complain about type checker code
+    "if TYPE_CHECKING:",
+    "@(typing\\.)?overload",
+]
+omit = [
+    # Exclude "tests" folder from coverage report
+    "tests/**",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.16.0",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.12.0",
+    "types-networkx>=3.6.1.20260518",
+]
